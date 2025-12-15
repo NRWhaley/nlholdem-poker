@@ -1,0 +1,1170 @@
+:root {
+  --primary-color: #2ecc71;
+  --primary-dark: #27ae60;
+  --danger-color: #e74c3c;
+  --warning-color: #f39c12;
+  --success-color: #16a085;
+  --bg-color: #1a472a;
+  --text-color: #ecf0f1;
+  --border-color: #34495e;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Arial', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+.screen {
+  display: none;
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+}
+
+.screen.active {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Setup Screen */
+.setup-container {
+  background: linear-gradient(135deg, #0f3b1f 0%, #1a472a 100%);
+  border: 2px solid var(--primary-color);
+  border-radius: 10px;
+  padding: 40px;
+  max-width: 600px;
+  width: 100%;
+  box-shadow: 0 0 30px rgba(46, 204, 113, 0.3);
+}
+
+.setup-container h1 {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 2.5em;
+  color: var(--primary-color);
+  text-shadow: 0 0 10px rgba(46, 204, 113, 0.5);
+}
+
+.setup-container h3 {
+  color: var(--primary-color);
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+.setup-section {
+  margin-bottom: 20px;
+}
+
+.setup-section label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+  color: var(--text-color);
+}
+
+.setup-section input,
+.setup-section select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  background-color: #0a1f0f;
+  color: var(--text-color);
+  font-size: 1em;
+}
+
+.setup-section input:focus,
+.setup-section select:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 5px rgba(46, 204, 113, 0.5);
+}
+
+.player-config {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.player-config input,
+.player-config select {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  background-color: #0a1f0f;
+  color: var(--text-color);
+}
+
+.button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 5px;
+  font-size: 1em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: bold;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.button-primary {
+  width: 100%;
+  background-color: var(--primary-color);
+  color: #000;
+  margin-top: 20px;
+}
+
+.button-primary:hover {
+  background-color: var(--primary-dark);
+}
+
+.button-action {
+  background-color: var(--primary-color);
+  color: #000;
+  padding: 10px 20px;
+  font-size: 0.9em;
+}
+
+.button-action:hover {
+  background-color: var(--primary-dark);
+}
+
+.button-danger {
+  background-color: var(--danger-color);
+  color: #fff;
+}
+
+.button-danger:hover {
+  background-color: #c0392b;
+}
+
+.button-success {
+  background-color: var(--success-color);
+  color: #fff;
+}
+
+.button-success:hover {
+  background-color: #138870;
+}
+
+.button-warning {
+  background-color: var(--warning-color);
+  color: #000;
+}
+
+.button-warning:hover {
+  background-color: #e67e22;
+}
+
+/* Game Screen */
+.game-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  gap: 12px;
+}
+
+.info-bar {
+  flex-shrink: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  padding: 12px 20px;
+  border-radius: 5px;
+  border: 1px solid var(--border-color);
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.info-bar .info-item {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.info-bar .label {
+  font-size: 0.9em;
+  color: #bdc3c7;
+  font-weight: bold;
+}
+
+.info-bar .value {
+  font-size: 1.2em;
+  color: var(--primary-color);
+  font-weight: bold;
+  min-width: 60px;
+}
+
+/* Game Info Panel - Top Right */
+.game-info-panel {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: linear-gradient(135deg, rgba(15, 59, 31, 0.95) 0%, rgba(5, 26, 14, 0.95) 100%);
+  border: 2px solid var(--primary-color);
+  border-radius: 8px;
+  padding: 16px 20px;
+  min-width: 200px;
+  max-width: 250px;
+  z-index: 200;
+  box-shadow: 0 0 20px rgba(46, 204, 113, 0.3), 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.game-info-panel .info-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 0.9em;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(52, 73, 94, 0.5);
+}
+
+.game-info-panel .info-section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.game-info-panel .info-label {
+  color: #bdc3c7;
+  font-weight: bold;
+  flex: 1;
+}
+
+.game-info-panel .info-value {
+  color: var(--primary-color);
+  font-weight: bold;
+  font-size: 1.1em;
+  text-align: right;
+  min-width: 80px;
+}
+
+/* Table Wrapper and Poker Table */
+.table-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.poker-table {
+  position: relative;
+  width: 70%;
+  height: 100%;
+  max-width: 900px;
+  max-height: 500px;
+  background: radial-gradient(ellipse at center, #0f3b1f 0%, #051a0e 100%);
+  border: 3px solid var(--primary-color);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.8), 0 0 40px rgba(46, 204, 113, 0.2);
+}
+
+/* Pot Display - Above Community Cards */
+.pot-display {
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  z-index: 50;
+}
+
+.pot-display .pot-label {
+  font-size: 0.9em;
+  color: #bdc3c7;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.pot-display .pot-amount {
+  font-size: 1.6em;
+  color: var(--primary-color);
+  font-weight: bold;
+  text-shadow: 0 0 10px rgba(46, 204, 113, 0.5);
+}
+
+/* Community Cards in center */
+.community-cards-area {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 10;
+}
+
+.community-label {
+  color: var(--primary-color);
+  font-size: 0.85em;
+  font-weight: bold;
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+
+.community-cards-area .cards {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.card {
+  width: 60px;
+  height: 85px;
+  background: linear-gradient(135deg, #fff 0%, #f0f0f0 100%);
+  border: 2px solid #333;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1em;
+  font-weight: bold;
+  color: #333;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+}
+
+/* Player Cards Container - card icons positioned on the table */
+.player-cards-container {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+}
+
+/* Player card display - small cards on the table */
+.player-card {
+  position: absolute;
+  background-color: rgba(0, 0, 0, 0.7);
+  border: 2px solid var(--primary-color);
+  border-radius: 6px;
+  padding: 6px 8px;
+  text-align: center;
+  font-size: 0.8em;
+  color: #fff;
+  font-weight: bold;
+  transform: translate(-50%, -50%);
+  z-index: 8;
+  transition: all 0.3s ease;
+  min-width: 45px;
+}
+
+.player-card.folded {
+  display: none; /* Hide cards when player folds */
+}
+
+/* Player Info Container - positioned around table, outside the felt */
+.player-info-container {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+}
+
+/* Player seat positioning - calculated by JavaScript for circular layout */
+.player-seat {
+  position: absolute;
+  width: 140px;
+  background-color: rgba(0, 0, 0, 0.5);
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  padding: 8px;
+  text-align: center;
+  transition: all 0.3s ease;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+}
+
+.player-seat:hover {
+  box-shadow: 0 0 10px rgba(46, 204, 113, 0.3);
+  border-color: var(--primary-color);
+}
+
+.player-seat.current-to-act {
+  border-color: var(--primary-color);
+  background-color: rgba(46, 204, 113, 0.15);
+  box-shadow: 0 0 20px rgba(46, 204, 113, 0.6);
+  border-width: 3px;
+}
+
+.player-seat.folded {
+  opacity: 0.4;
+  background-color: rgba(231, 76, 60, 0.1);
+  border-color: var(--danger-color);
+}
+
+.player-seat.allin {
+  background-color: rgba(243, 156, 18, 0.15);
+  border-color: var(--warning-color);
+  border-width: 3px;
+  box-shadow: 0 0 15px rgba(243, 156, 18, 0.4);
+}
+
+.player-seat.dealer-button::before {
+  content: "D";
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 20px;
+  height: 20px;
+  background-color: var(--warning-color);
+  color: #000;
+  border-radius: 50%;
+  font-size: 0.8em;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.player-name {
+  font-weight: bold;
+  color: var(--primary-color);
+  font-size: 0.9em;
+  margin-bottom: 4px;
+  word-break: break-word;
+}
+
+.player-stack {
+  color: #bdc3c7;
+  font-size: 0.75em;
+  margin-bottom: 3px;
+}
+
+.player-bet {
+  color: var(--warning-color);
+  font-weight: bold;
+  margin: 3px 0;
+  font-size: 0.8em;
+}
+
+.player-type {
+  font-size: 0.7em;
+  color: #95a5a6;
+  margin-top: 3px;
+}
+
+.player-position-label {
+  font-size: 0.65em;
+  color: var(--success-color);
+  margin-top: 2px;
+}
+
+/* Bottom Action Bar */
+.action-bar {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 350px;
+  max-height: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.8), rgba(15, 59, 31, 0.6));
+  padding: 12px;
+  border-radius: 8px;
+  border: 2px solid var(--primary-color);
+  box-shadow: 0 0 20px rgba(46, 204, 113, 0.3);
+  z-index: 100;
+}
+
+.player-action-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.current-player-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px;
+  background-color: rgba(46, 204, 113, 0.15);
+  border: 1px solid var(--primary-color);
+  border-radius: 5px;
+  font-size: 0.9em;
+}
+
+.current-player-section span:first-child {
+  color: var(--primary-color);
+  font-weight: bold;
+  font-size: 1em;
+}
+
+.current-player-section span:last-child {
+  color: #bdc3c7;
+  font-size: 0.85em;
+}
+
+.action-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.action-buttons .button {
+  flex: 1;
+  min-width: 70px;
+  padding: 8px 10px;
+  font-size: 0.8em;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.2s ease;
+}
+
+/* Bet/Raise Input Section */
+.bet-input-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  background-color: rgba(0, 0, 0, 0.3);
+  border-radius: 5px;
+  border: 1px solid var(--border-color);
+}
+
+.bet-input-section label {
+  font-size: 0.9em;
+  font-weight: bold;
+  color: #bdc3c7;
+}
+
+.bet-input-section input[type="number"] {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background-color: #0a1f0f;
+  color: var(--text-color);
+  font-weight: bold;
+  font-size: 0.95em;
+}
+
+.bet-input-section input[type="number"]:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 5px rgba(46, 204, 113, 0.5);
+}
+
+.bet-input-section .button {
+  padding: 8px 16px;
+  font-size: 0.85em;
+  width: 100%;
+}
+
+/* Hand History Panel */
+.hand-history {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  width: 350px;
+  max-height: 120px;
+  padding: 0;
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.8), rgba(15, 59, 31, 0.6));
+  border-radius: 8px;
+  border: 2px solid var(--primary-color);
+  box-shadow: 0 0 20px rgba(46, 204, 113, 0.3);
+  font-size: 0.85em;
+  z-index: 100;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.hand-history.expanded {
+  max-height: 600px;
+}
+
+.hand-history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.5);
+  border-bottom: 1px solid var(--primary-color);
+  cursor: pointer;
+}
+
+.hand-history h3 {
+  color: var(--primary-color);
+  margin: 0;
+  font-size: 0.95em;
+  flex: 1;
+}
+
+.hand-history-toggle {
+  background: none;
+  border: none;
+  color: var(--primary-color);
+  font-size: 1em;
+  cursor: pointer;
+  padding: 4px 8px;
+  transition: transform 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hand-history.expanded .hand-history-toggle {
+  transform: rotate(180deg);
+}
+
+.hand-history-content {
+  padding: 12px;
+  max-height: 450px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--primary-color) rgba(0, 0, 0, 0.3);
+}
+
+.hand-history-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.hand-history-content::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 3px;
+}
+
+.hand-history-content::-webkit-scrollbar-thumb {
+  background: var(--primary-color);
+  border-radius: 3px;
+}
+
+.history-details {
+  /* Only visible when expanded - contains full action history and hand results */
+  display: none;
+  margin-bottom: 10px;
+}
+
+.hand-history.expanded .history-details {
+  display: block;
+}
+
+.hand-history p {
+  margin: 5px 0;
+  color: #bdc3c7;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.hand-history button {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.recent-action-display {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 300px;
+  max-width: 500px;
+  padding: 12px 20px;
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.9), rgba(15, 59, 31, 0.8));
+  border-radius: 8px;
+  border: 2px solid var(--primary-color);
+  box-shadow: 0 0 25px rgba(46, 204, 113, 0.5);
+  font-size: 1em;
+  font-weight: bold;
+  color: #f39c12;
+  text-align: center;
+  z-index: 150;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.recent-action-display.visible {
+  opacity: 1;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1400px) {
+  .poker-table {
+    width: 95%;
+  }
+
+  .player-seat {
+    width: 140px;
+    font-size: 0.9em;
+  }
+
+  .card {
+    width: 55px;
+    height: 80px;
+    font-size: 1em;
+  }
+}
+
+@media (max-width: 1100px) {
+  .action-bar {
+    flex-direction: column;
+  }
+
+  .hand-history {
+    flex: 0 0 auto;
+    max-height: 150px;
+  }
+
+  .player-seat {
+    width: 130px;
+    padding: 8px;
+  }
+}
+
+@media (max-width: 900px) {
+  .player-seat {
+    width: 120px;
+    font-size: 0.85em;
+  }
+
+  .card {
+    width: 50px;
+    height: 75px;
+    font-size: 0.95em;
+  }
+
+  .action-buttons .button {
+    min-width: 70px;
+    padding: 8px 10px;
+    font-size: 0.8em;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary-color);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-dark);
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .bottom-section {
+    flex-direction: column;
+    max-height: none;
+  }
+
+  .hand-history {
+    max-width: 100%;
+  }
+}
+
+/* Tablet Responsive (768px - 1024px) */
+@media (max-width: 1024px) {
+  .screen {
+    padding: 15px;
+  }
+
+  .setup-container {
+    padding: 30px 20px;
+    max-width: 95%;
+  }
+
+  .setup-container h1 {
+    font-size: 2em;
+    margin-bottom: 20px;
+  }
+
+  .game-info-panel {
+    top: 10px;
+    right: 10px;
+    max-width: 180px;
+    padding: 12px 15px;
+    font-size: 0.85em;
+  }
+
+  .game-info-panel .info-value {
+    font-size: 1em;
+    min-width: 60px;
+  }
+
+  .poker-table {
+    width: 80%;
+    max-width: 600px;
+    max-height: 400px;
+  }
+
+  .action-bar {
+    width: 90%;
+    max-width: 320px;
+    right: 10px;
+    bottom: 10px;
+    padding: 12px;
+  }
+
+  .hand-history {
+    width: 90%;
+    max-width: 320px;
+    left: 10px;
+    bottom: 10px;
+    max-height: 120px;
+  }
+
+  .hand-history.expanded {
+    max-height: 500px;
+  }
+
+  .hand-history-content {
+    max-height: 380px;
+  }
+
+  .pot-display .pot-amount {
+    font-size: 1.4em;
+  }
+}
+
+/* Mobile Responsive (480px - 768px) */
+@media (max-width: 768px) {
+  html, body {
+    font-size: 14px;
+  }
+
+  .screen {
+    padding: 10px;
+  }
+
+  .setup-container {
+    padding: 20px 15px;
+    border-radius: 8px;
+    max-width: 100%;
+  }
+
+  .setup-container h1 {
+    font-size: 1.6em;
+    margin-bottom: 15px;
+  }
+
+  .setup-container h3 {
+    margin-top: 15px;
+    margin-bottom: 8px;
+    font-size: 1em;
+  }
+
+  .setup-section {
+    margin-bottom: 15px;
+  }
+
+  .setup-section input,
+  .setup-section select {
+    padding: 8px;
+    font-size: 16px;
+  }
+
+  .button {
+    padding: 10px 15px;
+    font-size: 0.9em;
+  }
+
+  .button-primary {
+    margin-top: 15px;
+  }
+
+  .game-info-panel {
+    position: fixed;
+    top: 8px;
+    right: 8px;
+    max-width: 150px;
+    min-width: auto;
+    padding: 10px 12px;
+    font-size: 0.75em;
+  }
+
+  .game-info-panel .info-section {
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .game-info-panel .info-label {
+    margin-bottom: 2px;
+  }
+
+  .game-info-panel .info-value {
+    font-size: 0.9em;
+    min-width: auto;
+    text-align: left;
+  }
+
+  .table-wrapper {
+    flex: 1;
+    min-height: 300px;
+  }
+
+  .poker-table {
+    width: 95%;
+    height: auto;
+    max-width: 100%;
+    max-height: 350px;
+    aspect-ratio: 16 / 9;
+  }
+
+  .player-seat {
+    width: 100px;
+    height: auto;
+    font-size: 0.75em;
+  }
+
+  .player-name {
+    font-size: 0.8em;
+  }
+
+  .player-card {
+    font-size: 0.7em;
+    width: auto;
+  }
+
+  .action-bar {
+    position: fixed;
+    width: calc(100% - 20px);
+    max-width: 300px;
+    right: 10px;
+    bottom: 10px;
+    padding: 10px;
+    z-index: 100;
+  }
+
+  .action-bar h3 {
+    font-size: 0.9em;
+    margin-bottom: 8px;
+  }
+
+  .action-panel {
+    max-height: 150px;
+    overflow-y: auto;
+  }
+
+  #actionButtons {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .button-action {
+    padding: 8px 12px;
+    font-size: 0.8em;
+    flex: 1;
+    min-width: 70px;
+  }
+
+  .hand-history {
+    position: fixed;
+    width: calc(100% - 20px);
+    max-width: 300px;
+    left: 10px;
+    bottom: 10px;
+    max-height: 110px;
+    font-size: 0.8em;
+    padding: 0;
+  }
+
+  .hand-history.expanded {
+    max-height: 450px;
+  }
+
+  .hand-history-header {
+    padding: 10px;
+  }
+
+  .hand-history h3 {
+    font-size: 0.85em;
+    margin: 0;
+  }
+
+  .hand-history-toggle {
+    font-size: 0.9em;
+    padding: 2px 6px;
+  }
+
+  .hand-history-content {
+    padding: 10px;
+    max-height: 330px;
+    font-size: 0.8em;
+  }
+  
+  .recent-action-display {
+    top: 10px;
+    min-width: 250px;
+    max-width: 90%;
+    font-size: 0.9em;
+    padding: 10px 15px;
+  }
+
+  .community-label {
+    font-size: 0.75em;
+  }
+
+  .card {
+    font-size: 0.9em;
+    padding: 4px 6px;
+  }
+
+  .pot-display {
+    top: 25%;
+  }
+
+  .pot-display .pot-label {
+    font-size: 0.8em;
+  }
+
+  .pot-display .pot-amount {
+    font-size: 1.2em;
+  }
+
+  .community-cards-area {
+    gap: 4px;
+  }
+}
+
+/* Small Mobile (< 480px) */
+@media (max-width: 480px) {
+  html, body {
+    font-size: 12px;
+  }
+
+  .screen {
+    padding: 8px;
+  }
+
+  .setup-container {
+    padding: 15px 10px;
+    border-radius: 6px;
+  }
+
+  .setup-container h1 {
+    font-size: 1.3em;
+    margin-bottom: 12px;
+  }
+
+  .setup-section label {
+    font-size: 0.9em;
+    margin-bottom: 6px;
+  }
+
+  .setup-section input,
+  .setup-section select {
+    padding: 6px;
+    font-size: 14px;
+  }
+
+  .player-config {
+    gap: 6px;
+  }
+
+  .button {
+    padding: 8px 12px;
+    font-size: 0.85em;
+  }
+
+  .game-info-panel {
+    max-width: 130px;
+    padding: 8px 10px;
+    font-size: 0.7em;
+  }
+
+  .poker-table {
+    width: 98%;
+    max-height: 300px;
+  }
+
+  .player-seat {
+    width: 80px;
+    font-size: 0.65em;
+  }
+
+  .action-bar {
+    width: calc(100% - 16px);
+    max-width: none;
+    padding: 8px;
+  }
+
+  .hand-history {
+    width: calc(100% - 16px);
+    max-width: none;
+    max-height: 100px;
+  }
+
+  .hand-history.expanded {
+    max-height: 380px;
+  }
+
+  .hand-history-header {
+    padding: 8px;
+  }
+
+  .hand-history h3 {
+    font-size: 0.8em;
+  }
+
+  .hand-history-content {
+    padding: 8px;
+    max-height: 270px;
+    font-size: 0.75em;
+  }
+  
+  .recent-action-display {
+    top: 8px;
+    min-width: 200px;
+    max-width: 95%;
+    font-size: 0.85em;
+    padding: 8px 12px;
+  }
+
+  .button-action {
+    padding: 6px 10px;
+    font-size: 0.75em;
+    min-width: 60px;
+  }
+
+  .pot-display .pot-amount {
+    font-size: 1em;
+  }
+
+  #actionButtons {
+    flex-direction: column;
+  }
+
+  .button-action {
+    width: 100%;
+  }
+}
+

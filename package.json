@@ -1,0 +1,28 @@
+{
+  "name": "nlholdem",
+  "version": "1.0.0",
+  "description": "No Limit Hold'em Poker Game with Electron",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build": "electron-builder",
+    "pack": "electron-builder --dir"
+  },
+  "dependencies": {
+    "@tensorflow/tfjs": "^4.11.0",
+    "pokersolver": "^2.1.4"
+  },
+  "devDependencies": {
+    "electron": "^27.0.0",
+    "electron-builder": "^24.6.4"
+  },
+  "build": {
+    "appId": "com.nlholdem.app",
+    "productName": "NL Hold'em",
+    "files": [
+      "src/**/*",
+      "package.json"
+    ]
+  }
+}
