@@ -23,28 +23,48 @@
       </div>
 
       <div class="setup-section">
-        <label>Starting Stack:</label>
-        <input type="number" id="startingStack" value="1000" min="100">
+        <label>Your Name:</label>
+        <input type="text" id="playerName" placeholder="Enter your name" value="">
       </div>
 
-      <div class="setup-section">
-        <label>Number of Players:</label>
-        <input type="number" id="numPlayers" value="6" min="2" max="9">
+      <!-- Collapsible Game Settings -->
+      <div class="collapsible-section">
+        <button class="collapsible-header" id="gameSettingsToggle">
+          <span>⚙️ Game Settings</span>
+          <span class="toggle-icon">▼</span>
+        </button>
+        <div class="collapsible-content" id="gameSettingsContent">
+          <div class="setup-section">
+            <label>Starting Stack:</label>
+            <input type="number" id="startingStack" value="1000" min="100">
+          </div>
+
+          <div class="setup-section">
+            <label>Number of Players:</label>
+            <input type="number" id="numPlayers" value="6" min="2" max="9">
+          </div>
+
+          <div class="setup-section">
+            <label>Level Up Interval (minutes) - Tournament Only:</label>
+            <input type="number" id="levelUpInterval" value="20" min="1">
+          </div>
+
+          <div class="setup-section">
+            <label>Starting Blind Level:</label>
+            <input type="number" id="startingLevel" value="0" min="0" max="14">
+          </div>
+        </div>
       </div>
 
-      <div class="setup-section">
-        <label>Level Up Interval (minutes) - Tournament Only:</label>
-        <input type="number" id="levelUpInterval" value="20" min="1">
-      </div>
-
-      <div class="setup-section">
-        <label>Starting Blind Level:</label>
-        <input type="number" id="startingLevel" value="0" min="0" max="14">
-      </div>
-
-      <div class="setup-section">
-        <h3>Player Configuration</h3>
-        <div id="player-configs"></div>
+      <!-- Collapsible Player Configuration -->
+      <div class="collapsible-section">
+        <button class="collapsible-header" id="playerConfigToggle">
+          <span>👥 Player Configuration</span>
+          <span class="toggle-icon">▼</span>
+        </button>
+        <div class="collapsible-content" id="playerConfigContent">
+          <div id="player-configs"></div>
+        </div>
       </div>
 
       <button id="startGameBtn" class="button button-primary">Start Game</button>
@@ -147,7 +167,6 @@
     </div>
   </div>
 
-  <script src="gameController.js"></script>
-  <script src="uiRenderer.js"></script>
+  <script type="module" src="gameController.js"></script>
 </body>
 </html>

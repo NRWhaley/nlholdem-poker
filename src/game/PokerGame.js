@@ -207,6 +207,14 @@ class PokerGame {
   }
 
   moveToNextPlayer() {
+    // Check if all players except one have folded
+    const playersNotFolded = this.players.filter(p => !p.folded);
+    if (playersNotFolded.length <= 1) {
+      // Skip to winner determination if only one player remains
+      this.determineWinner();
+      return;
+    }
+    
     const activePlayers = this.players.filter(p => p.canAct());
     
     // If only one player left who can act, end the hand

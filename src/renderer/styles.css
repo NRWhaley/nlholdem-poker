@@ -105,6 +105,54 @@ html, body {
   color: var(--text-color);
 }
 
+/* Collapsible Sections */
+.collapsible-section {
+  margin-bottom: 15px;
+}
+
+.collapsible-header {
+  width: 100%;
+  padding: 12px 15px;
+  background: linear-gradient(135deg, #0a2816 0%, #0f3b1f 100%);
+  border: 1px solid var(--primary-color);
+  border-radius: 5px;
+  color: var(--primary-color);
+  font-size: 1em;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.3s ease;
+  text-align: left;
+}
+
+.collapsible-header:hover {
+  background: linear-gradient(135deg, #0f3b1f 0%, #1a472a 100%);
+  box-shadow: 0 0 10px rgba(46, 204, 113, 0.3);
+}
+
+.collapsible-header .toggle-icon {
+  font-size: 0.8em;
+  transition: transform 0.3s ease;
+}
+
+.collapsible-header.active .toggle-icon {
+  transform: rotate(-180deg);
+}
+
+.collapsible-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+  padding: 0 10px;
+}
+
+.collapsible-content.expanded {
+  max-height: 1000px;
+  padding: 15px 10px;
+}
+
 .button {
   padding: 12px 24px;
   border: none;
@@ -347,6 +395,9 @@ html, body {
   height: 100%;
   top: 0;
   left: 0;
+  display: flex;
+  pointer-events: none;
+  z-index: 8;
 }
 
 /* Player card display - small cards on the table */
@@ -368,6 +419,39 @@ html, body {
 
 .player-card.folded {
   display: none; /* Hide cards when player folds */
+}
+
+/* Player cards - new modular rendering */
+.player-cards {
+  position: absolute;
+  background-color: rgba(0, 0, 0, 0.8);
+  border: 2px solid var(--primary-color);
+  border-radius: 6px;
+  padding: 6px 10px;
+  text-align: center;
+  font-size: 1em;
+  color: #fff;
+  font-weight: bold;
+  z-index: 10;
+  transition: all 0.3s ease;
+  min-width: 60px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  pointer-events: auto;
+  white-space: nowrap;
+}
+
+/* Player cards inline within player info box */
+.player-cards-inline {
+  margin-top: 6px;
+  padding: 4px 6px;
+  background-color: rgba(46, 204, 113, 0.2);
+  border: 1px solid var(--primary-color);
+  border-radius: 4px;
+  font-size: 1em;
+  color: #fff;
+  font-weight: bold;
+  text-align: center;
+  letter-spacing: 2px;
 }
 
 /* Player Info Container - positioned around table, outside the felt */
@@ -467,6 +551,77 @@ html, body {
   font-size: 0.65em;
   color: var(--success-color);
   margin-top: 2px;
+}
+
+/* Player Info - new modular rendering */
+.player-info {
+  position: absolute;
+  width: 140px;
+  background-color: rgba(0, 0, 0, 0.7);
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  padding: 8px;
+  text-align: center;
+  transition: all 0.3s ease;
+  z-index: 5;
+}
+
+.player-info:hover {
+  box-shadow: 0 0 10px rgba(46, 204, 113, 0.3);
+  border-color: var(--primary-color);
+}
+
+.player-info.current-player {
+  border-color: var(--primary-color);
+  background-color: rgba(46, 204, 113, 0.15);
+  box-shadow: 0 0 20px rgba(46, 204, 113, 0.6);
+  border-width: 3px;
+}
+
+.player-info.local-player {
+  border-color: #3498db;
+  background-color: rgba(52, 152, 219, 0.15);
+  box-shadow: 0 0 15px rgba(52, 152, 219, 0.4);
+}
+
+.player-info.folded {
+  opacity: 0.4;
+  background-color: rgba(231, 76, 60, 0.1);
+  border-color: var(--danger-color);
+}
+
+/* Position badges for Dealer, Small Blind, Big Blind */
+.position-badge {
+  display: inline-block;
+  min-width: 22px;
+  height: 22px;
+  line-height: 22px;
+  text-align: center;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: bold;
+  margin-right: 5px;
+  padding: 0 2px;
+  vertical-align: middle;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.dealer-badge {
+  background: linear-gradient(135deg, #FFD700, #FFA500);
+  color: #1a1a1a;
+  border: 2px solid #FFD700;
+}
+
+.sb-badge {
+  background: linear-gradient(135deg, #4CAF50, #2E7D32);
+  color: white;
+  border: 2px solid #4CAF50;
+}
+
+.bb-badge {
+  background: linear-gradient(135deg, #2196F3, #1565C0);
+  color: white;
+  border: 2px solid #2196F3;
 }
 
 /* Bottom Action Bar */
