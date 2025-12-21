@@ -169,6 +169,38 @@ export class UIManager {
       input.max = maxAmount;
       section.style.display = 'block';
 
+      // Restrict input to numerical characters only
+      const newInput = input.cloneNode(true);
+      input.parentNode.replaceChild(newInput, input);
+      this.elements.betInputAmount = newInput;
+
+      newInput.addEventListener('input', (e) => {
+        // Remove non-numeric characters
+        let value = e.target.value.replace(/[^0-9]/g, '');
+        e.target.value = value;
+
+        // Warn if exceeding max amount (stack size)
+        if (value && parseInt(value) > maxAmount) {
+          // Show warning message
+          let warningMsg = section.querySelector('.bet-warning');
+          if (!warningMsg) {
+            warningMsg = document.createElement('div');
+            warningMsg.className = 'bet-warning';
+            warningMsg.style.color = '#ff6b6b';
+            warningMsg.style.fontSize = '0.9em';
+            warningMsg.style.marginTop = '5px';
+            section.appendChild(warningMsg);
+          }
+          warningMsg.textContent = `Cannot bet more than your stack ($${maxAmount})`;
+        } else {
+          // Remove warning if exists
+          const warningMsg = section.querySelector('.bet-warning');
+          if (warningMsg) {
+            warningMsg.remove();
+          }
+        }
+      });
+
       // Remove old event listeners by cloning
       const newConfirmBtn = confirmBtn.cloneNode(true);
       const newCancelBtn = cancelBtn.cloneNode(true);
@@ -180,9 +212,14 @@ export class UIManager {
       this.elements.cancelBetBtn = newCancelBtn;
 
       newConfirmBtn.onclick = () => {
-        const amount = parseInt(input.value);
+        const amount = parseInt(newInput.value);
         if (amount >= minAmount && amount <= maxAmount) {
           section.style.display = 'none';
+          // Remove warning if exists
+          const warningMsg = section.querySelector('.bet-warning');
+          if (warningMsg) {
+            warningMsg.remove();
+          }
           onConfirm(amount);
         } else {
           alert(`Amount must be between $${minAmount} and $${maxAmount}`);
@@ -191,6 +228,11 @@ export class UIManager {
 
       newCancelBtn.onclick = () => {
         section.style.display = 'none';
+        // Remove warning if exists
+        const warningMsg = section.querySelector('.bet-warning');
+        if (warningMsg) {
+          warningMsg.remove();
+        }
         onCancel();
       };
     }

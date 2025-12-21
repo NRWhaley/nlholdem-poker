@@ -14,8 +14,7 @@ export function capitalizeStreet(street) {
 export function formatPlayerType(type) {
   const typeMap = {
     'human': 'Human',
-    'basic_bot': 'Basic Bot',
-    'ml_bot': 'ML Bot'
+    'basic_bot': 'Basic Bot'
   };
   return typeMap[type] || type;
 }

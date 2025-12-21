@@ -238,7 +238,6 @@ class GameController {
       typeSelect.innerHTML = `
         <option value="human">Human</option>
         <option value="basic_bot">Basic Bot</option>
-        <option value="ml_bot">ML Bot</option>
       `;
       typeSelect.value = i === 0 ? 'human' : 'basic_bot';
       
